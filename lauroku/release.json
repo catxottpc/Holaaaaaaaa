@@ -1,11 +1,16 @@
 {
-  "version": "0.18.0-advent",
+  "version": "0.19.0-witnesses",
   "calendar": {
     "year": 2026,
     "days": 24,
     "timeZone": "Europe/Madrid",
     "pastDaysRemainOpen": true
   },
+  "difficulty": {
+    "medium": 15,
+    "hard": 9
+  },
+  "legacyPuzzles": 7,
   "runtimeFiles": [
     {
       "path": "lauroku/advent.css",
@@ -19,8 +24,8 @@
     },
     {
       "path": "lauroku/app.js",
-      "git_blob_sha": "03c6ebe0ee50c2dcaf1bc51c104dacc3a9cbbe01",
-      "bytes": 43658
+      "git_blob_sha": "03b8eeee75e8c737b2e6f59d17a1f853bbc7b6ce",
+      "bytes": 43266
     },
     {
       "path": "lauroku/art.js",
@@ -134,8 +139,8 @@
     },
     {
       "path": "lauroku/cases.json",
-      "git_blob_sha": "33ff9fec254db6f5bbd32e00fd423b5f7d6dc28f",
-      "bytes": 514610
+      "git_blob_sha": "2acd1b57b3e83cbc5f28282cb45ad84e35872209",
+      "bytes": 539716
     },
     {
       "path": "lauroku/engine.js",
@@ -149,8 +154,13 @@
     },
     {
       "path": "lauroku/index.html",
-      "git_blob_sha": "d330e47fd6e3b534356ab4bee1b976d3265e857d",
-      "bytes": 1169
+      "git_blob_sha": "daf06d7e015053a5c98c6bfa6ab36e8cc22b7d5a",
+      "bytes": 1218
+    },
+    {
+      "path": "lauroku/legacy-cases.json",
+      "git_blob_sha": "7f2408f8a9253598e68bdc12c1d3ed16daa9263b",
+      "bytes": 103120
     },
     {
       "path": "lauroku/painted-art.js",
@@ -191,8 +201,18 @@
       "path": "lauroku/terrain.js",
       "git_blob_sha": "55821cb5a120b4f9ef71670e430d6febae5ed57b",
       "bytes": 363
+    },
+    {
+      "path": "lauroku/versions.js",
+      "git_blob_sha": "236f359416d33d8f3c81ed9d159b4cdeaebc5bf6",
+      "bytes": 445
+    },
+    {
+      "path": "lauroku/witnesses.css",
+      "git_blob_sha": "ebd9bca0f5467cb6078363bcaa42d9fa8634da20",
+      "bytes": 3305
     }
   ],
-  "runtimeBytes": 13113489,
-  "siteSourceCommit": "009db009b2c5d6593eb15035c79ef0e8b101a674"
+  "runtimeBytes": 13245122,
+  "siteSourceCommit": "c4b6997ca0e1ec017b397af44fd3678e5518de39"
 }
