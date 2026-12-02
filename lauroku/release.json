@@ -1,5 +1,5 @@
 {
-  "version": "0.20.0-deduction",
+  "version": "0.21.0-scenes",
   "calendar": {
     "year": 2026,
     "days": 24,
@@ -8,12 +8,15 @@
   },
   "difficulty": {
     "medium": 15,
-    "hard": 9
+    "hard": 9,
+    "calibratedByPlayers": false
   },
-  "legacyPuzzles": 31,
-  "deduction": {
-    "branchFreeCases": 24,
-    "visibleObjectClues": true
+  "legacyPuzzles": 55,
+  "scenes": {
+    "distinctLayouts": 24,
+    "independentTextAudit": true,
+    "legacyStatesVerified": 220,
+    "objectConsultation": true
   },
   "runtimeFiles": [
     {
@@ -28,12 +31,12 @@
     },
     {
       "path": "lauroku/app.js",
-      "sha": "c8ca61425d67bc169712d0bb3f688d43b6670ade",
-      "bytes": 47134
+      "sha": "92198b5b49e55987311953499f6b6064c5ec2084",
+      "bytes": 49906
     },
     {
       "path": "lauroku/art.js",
-      "sha": "8acdaff962a0fbf3f7b53375803beda5bb1449b6",
+      "sha": "2d9a57d116adbd55729a0f2dbe5b8867a6596d17",
       "bytes": 36
     },
     {
@@ -138,13 +141,13 @@
     },
     {
       "path": "lauroku/campaign.js",
-      "sha": "04865d4ba1399b0f41f2a982f19aadfc4dc8eab8",
+      "sha": "419d29ab1f4e5753be1d62c610089afa54b1fbf8",
       "bytes": 1789
     },
     {
       "path": "lauroku/cases.json",
-      "sha": "438cde10c2ff1228afe8e192b043a86da2900a99",
-      "bytes": 446383
+      "sha": "cffd8cd18ff29cd1d7f949996794beecc71044c2",
+      "bytes": 467324
     },
     {
       "path": "lauroku/deduction.js",
@@ -153,23 +156,28 @@
     },
     {
       "path": "lauroku/engine.js",
-      "sha": "d8de668c97b62c9edec9e2d51bf28c3cc903f6ba",
-      "bytes": 8184
+      "sha": "51eac1e3b24b0fb502581c98981500850c59f8f4",
+      "bytes": 8433
     },
     {
       "path": "lauroku/flat-art.js",
-      "sha": "0c0017c34d6c342a8bd8e1cbb618affa021183a6",
-      "bytes": 7960
+      "sha": "2fbbe0e7bdaa995e3cd8250ce553b86078490fdf",
+      "bytes": 9546
     },
     {
       "path": "lauroku/index.html",
-      "sha": "d38da9e6199e9ad8e35d9e60869dc9c1baaa7eb2",
+      "sha": "c08571c6ca6e8e4c8001404b9b2bbb3aff3d9986",
       "bytes": 1218
     },
     {
       "path": "lauroku/legacy-cases.json",
-      "sha": "09086957d827c0cda66d1e454cb14fc2f403f8af",
-      "bytes": 642835
+      "sha": "0ec1ff09acc1f08aeb8c43193995bf3d68dfec31",
+      "bytes": 1089217
+    },
+    {
+      "path": "lauroku/logic21.js",
+      "sha": "82acdc6063eecc2d9c45625c78928084ee257548",
+      "bytes": 7244
     },
     {
       "path": "lauroku/painted-art.js",
@@ -208,18 +216,18 @@
     },
     {
       "path": "lauroku/terrain.js",
-      "sha": "55821cb5a120b4f9ef71670e430d6febae5ed57b",
-      "bytes": 363
+      "sha": "65063823c13b35fce7e5002a9b4a62cc33b4a81f",
+      "bytes": 383
     },
     {
       "path": "lauroku/versions.js",
-      "sha": "911462638f899965b07b4052d0666f8cc3676252",
+      "sha": "0f4db5dc64e597f1aff656fedbc07c7f8026b66a",
       "bytes": 445
     },
     {
       "path": "lauroku/witnesses.css",
-      "sha": "ebd9bca0f5467cb6078363bcaa42d9fa8634da20",
-      "bytes": 3305
+      "sha": "671bf05486f7afbb52cc5e589fff9854e56c21e0",
+      "bytes": 3599
     }
   ]
 }

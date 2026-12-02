@@ -1,16 +1,19 @@
-import {canOccupy} from './terrain.js?v=15';
+import {canOccupy} from './terrain.js?v=21';
 import {ruleHolds} from './deduction.js?v=20';
-export {canOccupy} from './terrain.js?v=15';
+import {solve as solveScene,holds as holdsScene} from './logic21.js?v=21';
+export {canOccupy} from './terrain.js?v=21';
 export const PASSWORD='Amsterdam';
 export const PRIZES=['Anar a la platja','Massatge','Anar a dinar/sopar fora','Anar a fer el vermut al poble que tu vulguis'];
 export const same=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
 export function relation(rule,p,d){
+ if(d?.deduction_model==='scene21')return holdsScene(rule,p,d);
  if(d?.deduction_model==='visual20')return ruleHolds(rule,p,d);
  const a=p[rule.a],b=p[rule.b],c=p[rule.c];if(!a||!b)return true;
  switch(rule.type){case'row_before':return a[0]<b[0];case'col_before':return a[1]<b[1];case'row_distance':return Math.abs(a[0]-b[0])===rule.distance;case'col_distance':return Math.abs(a[1]-b[1])===rule.distance;case'between_rows':return !c||((a[0]<c[0]&&c[0]<b[0])||(b[0]<c[0]&&c[0]<a[0]));default:return true}
 }
 const solutionCache=new Map();
 export function solve(d,limit=2){
+ if(d.deduction_model==='scene21')return solveScene(d,limit);
  const cacheKey=d.id+':'+(d.layout_revision||0);if(solutionCache.has(cacheKey))return structuredClone(solutionCache.get(cacheKey));
  const out=[],p={};let nodes=0;
  function go(){
@@ -80,3 +83,5 @@ export function restore(d,json){
   return s;
  }catch{return null}
 }
+
+export {furnitureAt} from './terrain.js?v=21';

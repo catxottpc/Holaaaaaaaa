@@ -1,4 +1,4 @@
-import {restore} from './engine.js?v=20';
+import {restore} from './engine.js?v=21';
 export const STORAGE_KEY='murdoku-prop-campaign-v14';
 export const CAMPAIGN_TITLE='Les dotze peces de la festa';
 export const CAMPAIGN_PREMISE='En Puig prepara l’Arxiu Viu, una exposició itinerant de records i una festa de cloenda. La Capsa dels Dotze Sobres ha arribat incompleta: cada cas recupera una peça per descobrir qui va organitzar els trasllats i què guarda l’últim sobre.';
