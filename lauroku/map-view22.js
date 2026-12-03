@@ -1,0 +1,18 @@
+// Bounded map zoom. Ctrl/Meta+wheel and gestures outside the map remain native.
+export function attachMapView(viewport,previous={},hooks={}){
+ const canvas=viewport.querySelector('.map-canvas');let scale=Math.max(1,Math.min(3.5,previous.scale||1)),fit=0,pinch=null,blockedUntil=0,destroyed=false;
+ const clamp=v=>Math.max(1,Math.min(3.5,v));
+ function capture(){return {scale,left:viewport.scrollLeft,top:viewport.scrollTop};}
+ function notify(){viewport.dataset.zoom=scale.toFixed(2);viewport.style.overscrollBehavior=scale>1.001?'contain':'auto';viewport.setAttribute('aria-label','Plànol ampliable, '+Math.round(scale*100)+' per cent');hooks.change?.(capture());}
+ function size(){fit=Math.max(1,Math.min(viewport.clientWidth,viewport.clientHeight));canvas.style.width=fit*scale+'px';canvas.style.height=fit*scale+'px';notify();}
+ function zoomAt(value,x=viewport.clientWidth/2,y=viewport.clientHeight/2,anchor){const next=clamp(value),old=fit*scale||1,a=anchor||{x:(viewport.scrollLeft+x)/old,y:(viewport.scrollTop+y)/old};scale=next;size();viewport.scrollLeft=a.x*fit*scale-x;viewport.scrollTop=a.y*fit*scale-y;notify();}
+ function reset(){scale=1;size();viewport.scrollLeft=0;viewport.scrollTop=0;notify();}
+ function touchStart(e){if(e.touches.length<2)return;e.preventDefault();e.stopPropagation();hooks.begin?.();const [a,b]=e.touches,r=viewport.getBoundingClientRect(),x=(a.clientX+b.clientX)/2-r.left,y=(a.clientY+b.clientY)/2-r.top;pinch={distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),scale,anchor:{x:(viewport.scrollLeft+x)/(fit*scale),y:(viewport.scrollTop+y)/(fit*scale)}};blockedUntil=performance.now()+800;}
+ function touchMove(e){if(!pinch||e.touches.length<2)return;e.preventDefault();e.stopPropagation();const [a,b]=e.touches,r=viewport.getBoundingClientRect(),distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);zoomAt(pinch.scale*distance/pinch.distance,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top,pinch.anchor);blockedUntil=performance.now()+800;}
+ function touchEnd(e){if(!pinch)return;e.preventDefault();e.stopPropagation();if(e.touches.length<2){pinch=null;blockedUntil=performance.now()+400;hooks.end?.();}}
+ function wheel(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();hooks.begin?.();const r=viewport.getBoundingClientRect();zoomAt(scale*Math.exp(-e.deltaY*.0017),e.clientX-r.left,e.clientY-r.top);hooks.end?.();}
+ function guard(e){if(pinch||performance.now()<blockedUntil){e.preventDefault();e.stopImmediatePropagation();}}
+ viewport.addEventListener('touchstart',touchStart,{passive:false,capture:true});viewport.addEventListener('touchmove',touchMove,{passive:false,capture:true});viewport.addEventListener('touchend',touchEnd,{passive:false,capture:true});viewport.addEventListener('touchcancel',touchEnd,{passive:false,capture:true});viewport.addEventListener('wheel',wheel,{passive:false});viewport.addEventListener('click',guard,true);viewport.addEventListener('scroll',notify,{passive:true});
+ const observer=new ResizeObserver(()=>{if(!destroyed)size();});observer.observe(viewport);size();viewport.scrollLeft=previous.left||0;viewport.scrollTop=previous.top||0;
+ return {capture,zoomBy:factor=>zoomAt(scale*factor),reset,busy:()=>!!pinch||performance.now()<blockedUntil,destroy(){destroyed=true;observer.disconnect();viewport.removeEventListener('touchstart',touchStart,true);viewport.removeEventListener('touchmove',touchMove,true);viewport.removeEventListener('touchend',touchEnd,true);viewport.removeEventListener('touchcancel',touchEnd,true);viewport.removeEventListener('wheel',wheel);viewport.removeEventListener('click',guard,true);viewport.removeEventListener('scroll',notify);}};
+}

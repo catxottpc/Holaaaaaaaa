@@ -1,0 +1,2 @@
+export const personalMarkKey=(person,cell)=>'note:'+person+':'+cell;
+export function personState(s,d,id){const p=s.placements[id],c=s.confirmed[id],matches=p&&c&&p[0]===c[0]&&p[1]===c[1];if(matches)return {kind:'confirmed',label:'✓ Posició confirmada en una validació'};if(c)return {kind:'changed',label:'Fragment obtingut · posició canviada'};if(d.givens?.[id])return {kind:'given',label:'Posició coneguda des del principi'};return p?{kind:'placed',label:'Col·locat · sense confirmar'}:{kind:'pending',label:'Pendent de col·locar'};}

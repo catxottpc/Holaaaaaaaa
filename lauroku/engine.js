@@ -1,11 +1,13 @@
 import {canOccupy} from './terrain.js?v=21';
 import {ruleHolds} from './deduction.js?v=20';
 import {solve as solveScene,holds as holdsScene} from './logic21.js?v=21';
+import {solve as solveRevised,holds as holdsRevised} from './logic22.js?v=22';
 export {canOccupy} from './terrain.js?v=21';
 export const PASSWORD='Amsterdam';
 export const PRIZES=['Anar a la platja','Massatge','Anar a dinar/sopar fora','Anar a fer el vermut al poble que tu vulguis'];
 export const same=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
 export function relation(rule,p,d){
+ if(d?.deduction_model==='scene22')return holdsRevised(rule,p,d);
  if(d?.deduction_model==='scene21')return holdsScene(rule,p,d);
  if(d?.deduction_model==='visual20')return ruleHolds(rule,p,d);
  const a=p[rule.a],b=p[rule.b],c=p[rule.c];if(!a||!b)return true;
@@ -13,6 +15,7 @@ export function relation(rule,p,d){
 }
 const solutionCache=new Map();
 export function solve(d,limit=2){
+ if(d.deduction_model==='scene22')return solveRevised(d,limit);
  if(d.deduction_model==='scene21')return solveScene(d,limit);
  const cacheKey=d.id+':'+(d.layout_revision||0);if(solutionCache.has(cacheKey))return structuredClone(solutionCache.get(cacheKey));
  const out=[],p={};let nodes=0;
@@ -37,7 +40,8 @@ export function place(s,d,id,cell){
  if(same(s.placements[id],cell))return true;snapshot(s);s.placements[id]=[...cell];return true;
 }
 export function remove(s,id){if(!canEdit(s)||s.fixed?.[id]||!s.placements[id])return false;snapshot(s);delete s.placements[id];return true}
-export function mark(s,key){if(!canEdit(s))return;snapshot(s);s.marks[key]=s.marks[key]==='×'?'?':s.marks[key]==='?'?'':'×'}
+export function mark(s,key,value){if(!canEdit(s))return false;if(value!==undefined&&!['×','?',''].includes(value))return false;snapshot(s);const next=value===undefined?(s.marks[key]==='×'?'?':s.marks[key]==='?'?'':'×'):value;if(next)s.marks[key]=next;else delete s.marks[key];return true}
+export function clearMarks(s,keys){if(!canEdit(s)||!keys.some(key=>Object.hasOwn(s.marks,key)))return false;snapshot(s);for(const key of keys)delete s.marks[key];return true}
 export function undo(s,redo=false){if(!canEdit(s))return false;const from=redo?s.future:s.history,to=redo?s.history:s.future;if(!from.length)return false;to.push({placements:structuredClone(s.placements),marks:structuredClone(s.marks)});Object.assign(s,from.pop());return true}
 export function fragments(d){if(d.characters.length===5)return {bruna:'Am',roc:'st',lluna:'er',nil:'da',ona:'m'};const n=d.characters.length;return Object.fromEntries(d.characters.map((p,i)=>[p.id,PASSWORD.slice(Math.floor(i*9/n),Math.floor((i+1)*9/n))]))}
 export function validate(s,d){
@@ -48,11 +52,14 @@ export function validate(s,d){
  for(const p of d.characters)if(same(s.placements[p.id],solution[p.id])&&!s.confirmed[p.id]){s.confirmed[p.id]=[...solution[p.id]];awards.push(p.id)}
  s.validated=d.characters.every(p=>same(s.placements[p.id],solution[p.id]));
  if(s.validations===3&&!s.validated)s.phase='exhausted';
- return {spent:true,awards,complete:s.validated,exhausted:s.phase==='exhausted'};
+ return {spent:true,awards,confirmed:Object.keys(s.confirmed),issues:checkVisibleClues(d,s.placements),complete:s.validated,exhausted:s.phase==='exhausted'};
 }
+// Used after a paid validation, never as live correctness feedback while moving.
+export function checkVisibleClues(d,placements){const issues=[];for(const p of d.characters){if(placements[p.id]&&!p.candidate_cells.some(c=>same(c,placements[p.id])))issues.push({kind:'testimony',id:p.id,text:p.name+': '+p.testimony});}for(let i=0;i<d.characters.length;i++)for(let j=i+1;j<d.characters.length;j++){const a=d.characters[i],b=d.characters[j],x=placements[a.id],y=placements[b.id];if(x&&y&&(x[0]===y[0]||x[1]===y[1]))issues.push({kind:'line',text:a.name+' i '+b.name+' comparteixen una fila o una columna.'});}for(const c of d.clues.filter(c=>c.kind==='evidence'))if(c.formal&&!relation(c.formal,placements,d))issues.push({kind:'observation',id:c.id,text:c.text});return issues;}
 export function unlock(s,value){if(s.phase!=='investigate'||!s.validated||s.validations<1||typeof value!=='string'||value.trim()!==PASSWORD)return false;s.unlocked=true;s.phase='accuse';return true}
 export function culprit(d,layout=solve(d)[0]){const ids=d.characters.filter(p=>d.zones[d.event_zone].some(cell=>same(cell,layout[p.id]))).map(p=>p.id);return ids.length===1?ids[0]:null}
 export function accuse(s,d,id,proof){if(!s.unlocked||s.phase!=='accuse'||id!==culprit(d)||proof!=='alone')return false;s.accused=id;s.phase='reveal';return true}
+export function finishCase(s,d,password){if(s.phase==='investigate'&&!unlock(s,password))return false;if(s.phase!=='accuse'||!s.unlocked||!s.validated)return false;return accuse(s,d,culprit(d),'alone')}
 export function choosePrize(s,index){if(s.phase!=='reveal'||s.prize!==null||!Number.isInteger(index)||index<0||index>=PRIZES.length)return false;s.prize=index;s.phase='complete';return true}
 export function restore(d,json){
  try{const value=JSON.parse(json),s=createSession(d);if(!value||typeof value!=='object'||Array.isArray(value)||value.caseId!==d.id||value.revision!==d.puzzle_revision)return null;
