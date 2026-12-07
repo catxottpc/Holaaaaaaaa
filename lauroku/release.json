@@ -1,5 +1,5 @@
 {
-  "version": "0.22.0-playtest",
+  "version": "0.23.0-controls",
   "calendar": {
     "year": 2026,
     "days": 24,
@@ -12,19 +12,24 @@
     "calibratedByPlayers": false
   },
   "legacyPuzzles": 79,
-  "features": {
-    "directEndingAfterAmsterdam": true,
-    "persistentValidationIndicators": true,
-    "mandatoryObservationsVisible": true,
-    "mapPinchAndWheel": true,
-    "nativePageZoomRetained": true,
-    "perPersonNotes": true
-  },
+  "features": [
+    "Whole map enlargement in page flow",
+    "Persistent global X marks and legacy note compatibility",
+    "Tap to select; hold to read testimony; release to hide"
+  ],
   "validation": {
     "uniqueCases": 24,
     "independentTextAudit": true,
     "legacyStatesVerified": 316,
-    "completeBrowserFlows": 24
+    "completeBrowserFlows": 24,
+    "controlsViewports": [
+      320,
+      390,
+      1440
+    ],
+    "wholeMapReachable": true,
+    "tapAndHold": true,
+    "globalMarksUndoReload": true
   },
   "runtimeFiles": [
     {
@@ -39,8 +44,8 @@
     },
     {
       "path": "lauroku/app.js",
-      "sha": "2947bf8d0ca1ef43edf6ad5d5e10d2b5c556a978",
-      "bytes": 57401
+      "sha": "ba7ba4af734847155b547e64f84b56c850456258",
+      "bytes": 58149
     },
     {
       "path": "lauroku/art.js",
@@ -158,6 +163,11 @@
       "bytes": 468080
     },
     {
+      "path": "lauroku/controls23.css",
+      "sha": "dbf71ca36a3046ab5edeeb40e94388dce3503fba",
+      "bytes": 1052
+    },
+    {
       "path": "lauroku/deduction.js",
       "sha": "4d86db53141db5f6a8f1fe34fb559d0539f83180",
       "bytes": 2730
@@ -174,8 +184,8 @@
     },
     {
       "path": "lauroku/index.html",
-      "sha": "3d4b8ebfb5e9ea0a14ad8aa358252abc6550fc83",
-      "bytes": 1268
+      "sha": "f47b7e5335ba71a8b57633088ea3c6610840b0d5",
+      "bytes": 1327
     },
     {
       "path": "lauroku/legacy-cases.json",
@@ -198,6 +208,11 @@
       "bytes": 3693
     },
     {
+      "path": "lauroku/map-view23.js",
+      "sha": "98c8774db947f5e7cde6f238e3bad6253ef47976",
+      "bytes": 3190
+    },
+    {
       "path": "lauroku/painted-art.js",
       "sha": "30453b75a3f1b583e30d2a47b40db0311217ea72",
       "bytes": 6591
@@ -208,9 +223,19 @@
       "bytes": 545
     },
     {
+      "path": "lauroku/play-ui23.js",
+      "sha": "7660a3b4a12a169a5079e96c0f993ea78fbf9c16",
+      "bytes": 504
+    },
+    {
       "path": "lauroku/playtest22.css",
       "sha": "59d6e38acf8f6423123438ea2517eef627845699",
       "bytes": 7113
+    },
+    {
+      "path": "lauroku/press-witness23.js",
+      "sha": "72a29d6c31c8bd2b2b7816051d40ad3a4c29960f",
+      "bytes": 1628
     },
     {
       "path": "lauroku/scene-layout.js",
