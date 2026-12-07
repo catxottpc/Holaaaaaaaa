@@ -12,11 +12,19 @@
     "calibratedByPlayers": false
   },
   "legacyPuzzles": 79,
-  "features": [
-    "Whole map enlargement in page flow",
-    "Persistent global X marks and legacy note compatibility",
-    "Tap to select; hold to read testimony; release to hide"
-  ],
+  "features": {
+    "directEndingAfterAmsterdam": true,
+    "persistentValidationIndicators": true,
+    "mandatoryObservationsVisible": true,
+    "mapPinchAndWheel": true,
+    "nativePageZoomRetained": true,
+    "perPersonNotes": false,
+    "globalPersistentXMarks": true,
+    "legacyXMarksVisible": true,
+    "wholeMapEnlargement": true,
+    "portraitTapSelect": true,
+    "portraitHoldTestimony": true
+  },
   "validation": {
     "uniqueCases": 24,
     "independentTextAudit": true,
