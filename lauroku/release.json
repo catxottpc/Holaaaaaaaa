@@ -1,5 +1,5 @@
 {
-  "version": "0.23.0-controls",
+  "version": "0.23.1-controls",
   "calendar": {
     "year": 2026,
     "days": 24,
@@ -52,8 +52,8 @@
     },
     {
       "path": "lauroku/app.js",
-      "sha": "ba7ba4af734847155b547e64f84b56c850456258",
-      "bytes": 58149
+      "sha": "4c7b189b2de01b16797f99ef71efa40326493ed2",
+      "bytes": 58328
     },
     {
       "path": "lauroku/art.js",
@@ -192,8 +192,8 @@
     },
     {
       "path": "lauroku/index.html",
-      "sha": "f47b7e5335ba71a8b57633088ea3c6610840b0d5",
-      "bytes": 1327
+      "sha": "5f23b9695df7f618a0cbd9259a4b6a17a5342c1c",
+      "bytes": 1329
     },
     {
       "path": "lauroku/legacy-cases.json",

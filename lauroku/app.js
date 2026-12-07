@@ -228,8 +228,10 @@ document.addEventListener('keydown',event=>{
   event.preventDefault();let [r,c]=cell.dataset.cell.split(',').map(Number);r+=event.key==='ArrowDown'?1:event.key==='ArrowUp'?-1:0;c+=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;r=Math.min(current.grid.rows-1,Math.max(0,r));c=Math.min(current.grid.rows-1,Math.max(0,c));$(`[data-cell="${r},${c}"]`)?.focus();
  }
 });
-function observe(){if(!new URLSearchParams(location.search).has('qa'))return;window.__murdokuQA=Object.freeze({build:'0.23.0-controls',mapView:mapController?.capture(),marks:structuredClone(s?.marks||{}),floatingWitness,revision:current?.puzzle_revision,view,caseId:current?.id,selected,validations:s?.validations||0,placements:structuredClone(s?.placements||{}),confirmed:structuredClone(s?.confirmed||{}),phase:s?.phase,notes:s?.notes,prize:s?.prize,solutionView,modal:dialog.open,dragging:!!drag?.moved,mobileTab})}
+function observe(){if(!new URLSearchParams(location.search).has('qa'))return;window.__murdokuQA=Object.freeze({build:'0.23.1-controls',mapView:mapController?.capture(),marks:structuredClone(s?.marks||{}),floatingWitness,revision:current?.puzzle_revision,view,caseId:current?.id,selected,validations:s?.validations||0,placements:structuredClone(s?.placements||{}),confirmed:structuredClone(s?.confirmed||{}),phase:s?.phase,notes:s?.notes,prize:s?.prize,solutionView,modal:dialog.open,dragging:!!drag?.moved,mobileTab})}
 window.addEventListener('resize',()=>{cancelDrag();observe()});
+// Measure the fitted map only after the two existing web fonts are ready.
+await Promise.allSettled([document.fonts.load('16px Body'),document.fonts.load('700 24px Display')]);
 renderCatalogue();
 
 let calendarDate=A.dateKey();function refreshCalendarDate(){const key=A.dateKey();if(key!==calendarDate){calendarDate=key;if(view==='catalogue')renderCatalogue()}}setInterval(refreshCalendarDate,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCalendarDate()});
