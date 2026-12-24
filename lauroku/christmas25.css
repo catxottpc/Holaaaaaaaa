@@ -1,0 +1,16 @@
+.christmas-card{position:relative;display:grid;grid-template-columns:clamp(110px,22vw,220px) minmax(0,1fr);align-items:center;gap:clamp(14px,4vw,48px);background:#f4e6c6;color:#293349;border:2px solid #293349;border-radius:12px;padding:clamp(12px,3vw,34px);margin:18px 0 28px;box-shadow:5px 6px 0 #29334944}
+.christmas-card h2{font-size:clamp(24px,4vw,44px);margin:5px 0}.christmas-card p{margin:0 0 10px}.christmas-card button{max-width:100%;margin-top:5px}.christmas-card .eyebrow{color:#883d46;letter-spacing:1px}
+.gift-art{display:block;position:relative;width:min(100%,220px);aspect-ratio:1.28;margin:0 auto 6px;isolation:isolate}
+.gift-box,.gift-paper{position:absolute;inset:30% 7% 7%;border:2px solid #293349;border-radius:8px;box-shadow:4px 5px 0 #29334938}
+.gift-box{background:#ead29e}.gift-box::after{content:'';position:absolute;left:0;right:0;top:23%;border-top:2px solid #a87c5a}
+.gift-paper{background:radial-gradient(circle,#f9db9c 0 2px,transparent 3px) 0 0/19px 19px,#a03649}
+.gift-ribbon{position:absolute;inset:30% 43% 7%;background:#efd397;border:2px solid #293349}
+.gift-bow{position:absolute;left:26%;right:26%;top:8%;height:28%;display:flex;justify-content:center;align-items:end;transform-origin:center bottom}
+.gift-bow i{width:53%;height:85%;background:#efd397;border:2px solid #293349;border-radius:65% 80% 10% 70%;transform:rotate(14deg)}.gift-bow i+i{transform:scaleX(-1) rotate(14deg)}
+.gift-tag{position:absolute;right:7%;top:41%;background:#f7ecd5;border:2px solid #293349;border-radius:4px;padding:4px 8px;transform:rotate(8deg);font-weight:800}
+.gift-opening{text-align:center}.gift-opening .gift-art{margin:12px auto 20px}.gift-opening[data-step="1"] :is(.gift-bow,.gift-ribbon),.gift-opening[data-step="2"] :is(.gift-bow,.gift-ribbon){opacity:0;transform:translateY(-28px) scaleX(1.65)}
+.gift-opening[data-step="2"] :is(.gift-paper,.gift-tag){opacity:0;transform:translate(24px,18px) rotate(14deg)}
+.gift-opening .gift-art>*{transition:transform .65s ease,opacity .55s ease}.gift-opening button{margin:12px auto}.gift-opening form{text-align:left}.gift-opening form button{margin-bottom:0}
+.christmas-guide{border:2px solid #293349;border-radius:12px;object-fit:cover;width:min(32%,158px);height:auto;align-self:start}.christmas-prize{display:block;width:min(100%,540px);height:auto;margin:14px auto;border:2px solid #293349;border-radius:8px}
+@media(max-width:390px){.christmas-card{grid-template-columns:88px 1fr}.christmas-card .gift-tag{padding:1px 5px}}
+@media(prefers-reduced-motion:reduce){.gift-opening .gift-art>*{transition:none}}

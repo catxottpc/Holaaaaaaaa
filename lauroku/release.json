@@ -1,5 +1,5 @@
 {
-  "version": "0.23.1-controls",
+  "version": "0.25.0-nadal",
   "calendar": {
     "year": 2026,
     "days": 24,
@@ -52,13 +52,13 @@
     },
     {
       "path": "lauroku/app.js",
-      "sha": "4c7b189b2de01b16797f99ef71efa40326493ed2",
-      "bytes": 58328
+      "sha": "da23999714f30c5c044fa883a549e2fdce8fc2c4",
+      "bytes": 62432
     },
     {
       "path": "lauroku/art.js",
-      "sha": "2d9a57d116adbd55729a0f2dbe5b8867a6596d17",
-      "bytes": 36
+      "sha": "17eea471e6b88396262cc53e3a09963383bae833",
+      "bytes": 37
     },
     {
       "path": "lauroku/assets/ambient-v16.webp",
@@ -74,6 +74,11 @@
       "path": "lauroku/assets/Bricolage-OFL.txt",
       "sha": "a397658a5c4ab27c349964553b7caca61a4346f6",
       "bytes": 4403
+    },
+    {
+      "path": "lauroku/assets/catxott-nadal25.webp",
+      "sha": "2cd6f37953b2cfb95da03d989a5674f7e052b81f",
+      "bytes": 2992
     },
     {
       "path": "lauroku/assets/display.ttf",
@@ -104,6 +109,11 @@
       "path": "lauroku/assets/furnishings-v10.webp",
       "sha": "b4c7600c4c9e63db5c2e98196ee09f33a5d9e32e",
       "bytes": 890434
+    },
+    {
+      "path": "lauroku/assets/nadal25-premi.png",
+      "sha": "68647355300196e809a135287a48dcd5a0a88b87",
+      "bytes": 717035
     },
     {
       "path": "lauroku/assets/portraits-v09.webp",
@@ -171,6 +181,21 @@
       "bytes": 468080
     },
     {
+      "path": "lauroku/christmas-case.js",
+      "sha": "47ac90daeae07d0b03a2728d4b13dd991911881c",
+      "bytes": 5514
+    },
+    {
+      "path": "lauroku/christmas-gift.js",
+      "sha": "827a2ec2623f55f4dae8bfee4e5df3e0141d70ae",
+      "bytes": 913
+    },
+    {
+      "path": "lauroku/christmas25.css",
+      "sha": "61bb9b1f1ad1bb2e70ec6f4798b58b03a9d46f05",
+      "bytes": 2580
+    },
+    {
       "path": "lauroku/controls23.css",
       "sha": "dbf71ca36a3046ab5edeeb40e94388dce3503fba",
       "bytes": 1052
@@ -187,13 +212,13 @@
     },
     {
       "path": "lauroku/flat-art.js",
-      "sha": "2fbbe0e7bdaa995e3cd8250ce553b86078490fdf",
-      "bytes": 9546
+      "sha": "6ca338915c02004e01aab5ef76dd2ca053571529",
+      "bytes": 10846
     },
     {
       "path": "lauroku/index.html",
-      "sha": "5f23b9695df7f618a0cbd9259a4b6a17a5342c1c",
-      "bytes": 1329
+      "sha": "f042e13f47c4e1c4280c9d207e7b8d6ef0ff7305",
+      "bytes": 1378
     },
     {
       "path": "lauroku/legacy-cases.json",
@@ -290,5 +315,12 @@
       "sha": "671bf05486f7afbb52cc5e589fff9854e56c21e0",
       "bytes": 3599
     }
-  ]
+  ],
+  "christmas": {
+    "day": 25,
+    "year": 2026,
+    "timezone": "Europe/Madrid",
+    "caseId": "nadal_25",
+    "verifiedUnique": true
+  }
 }
