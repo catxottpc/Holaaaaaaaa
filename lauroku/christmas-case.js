@@ -31,7 +31,7 @@ const furnishings = [
   furniture('bed','Llit de la puigipotter habitació','seat',[5,2]),
   furniture('bookshelf','Prestatgeria de la puigipotter habitació','solid',[3,0]),
   furniture('sofa','Sofà de la sala del Tió','seat',[3,5],[4,5]),
-  furniture('nadal-tio','Tió amb barretina i mocador de quadres','solid',[4,7],[4,8],[5,7],[5,8]),
+  furniture('nadal-tio','Tió amb barretina i mocador de quadres','solid',[5,7],[5,8]),
   furniture('nadal-gifts','Regals embolicats','solid',[3,8]),
   furniture('chair','Cadira de la cuina','seat',[6,2]),
   furniture('cabinet-kitchen','Armari baix de la cuina','solid',[8,0],[8,1]),

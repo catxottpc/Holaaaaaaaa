@@ -1,1 +1,1 @@
-export * from './flat-art.js?v=26';
+export * from './flat-art.js?v=27';

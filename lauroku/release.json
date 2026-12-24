@@ -1,5 +1,5 @@
 {
-  "version": "0.26.0-nadal",
+  "version": "0.27.0-nadal",
   "calendar": {
     "year": 2026,
     "days": 24,
@@ -52,12 +52,12 @@
     },
     {
       "path": "lauroku/app.js",
-      "sha": "e968d0600403cf97668904f9d61cb0bd3e01f544",
-      "bytes": 62680
+      "sha": "91e76a0b5356a0bd54ab69a47172e20579683305",
+      "bytes": 62761
     },
     {
       "path": "lauroku/art.js",
-      "sha": "364d088a4c89dd6e9bf73ef61f9fb388b481903b",
+      "sha": "22fe9ae2c1bdc99ab1ee7e26322638dce0c3020f",
       "bytes": 37
     },
     {
@@ -114,6 +114,16 @@
       "path": "lauroku/assets/nadal-arbre-9.webp",
       "sha": "f8630e4d948401c28dd69267f770213ff8c9f864",
       "bytes": 9150
+    },
+    {
+      "path": "lauroku/assets/nadal-casa.webp",
+      "sha": "f1f80ef054e3840dd45b196301194478bac6d6ba",
+      "bytes": 52704
+    },
+    {
+      "path": "lauroku/assets/nadal-mobles.webp",
+      "sha": "95673c978410bacf1408edcbb263bd8dce2ea463",
+      "bytes": 72446
     },
     {
       "path": "lauroku/assets/nadal-tio-9.webp",
@@ -192,8 +202,8 @@
     },
     {
       "path": "lauroku/christmas-case.js",
-      "sha": "974c9084af1035e9be019cd5c1408c4d33642514",
-      "bytes": 6637
+      "sha": "f965cc6244ea8e5f4a503f070f4daa2688249b80",
+      "bytes": 6625
     },
     {
       "path": "lauroku/christmas-gift.js",
@@ -222,12 +232,12 @@
     },
     {
       "path": "lauroku/flat-art.js",
-      "sha": "8c622693f9d974a56eedc413a13c2c96898811c0",
-      "bytes": 14337
+      "sha": "5728268e52b5b600524da0f417482e2d1b78459d",
+      "bytes": 12400
     },
     {
       "path": "lauroku/index.html",
-      "sha": "0ef8547c9f306dc0bb9129bef77f7061a7f1dc14",
+      "sha": "4250e4ea34b3bef6c0ad5ceb24afb093b59199ff",
       "bytes": 1378
     },
     {
@@ -334,6 +344,7 @@
     "verifiedUnique": true,
     "opensAt": "2026-12-25T16:00:00+01:00",
     "grid": "9x9",
-    "suspects": 9
+    "suspects": 9,
+    "tioBlockedCells": 2
   }
 }
