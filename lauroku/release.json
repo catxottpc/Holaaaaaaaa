@@ -1,5 +1,5 @@
 {
-  "version": "0.25.1-nadal",
+  "version": "0.26.0-nadal",
   "calendar": {
     "year": 2026,
     "days": 24,
@@ -52,12 +52,12 @@
     },
     {
       "path": "lauroku/app.js",
-      "sha": "ddd17aa614d9919106703558ec057ca5193ae478",
-      "bytes": 62605
+      "sha": "e968d0600403cf97668904f9d61cb0bd3e01f544",
+      "bytes": 62680
     },
     {
       "path": "lauroku/art.js",
-      "sha": "17eea471e6b88396262cc53e3a09963383bae833",
+      "sha": "364d088a4c89dd6e9bf73ef61f9fb388b481903b",
       "bytes": 37
     },
     {
@@ -109,6 +109,16 @@
       "path": "lauroku/assets/furnishings-v10.webp",
       "sha": "b4c7600c4c9e63db5c2e98196ee09f33a5d9e32e",
       "bytes": 890434
+    },
+    {
+      "path": "lauroku/assets/nadal-arbre-9.webp",
+      "sha": "f8630e4d948401c28dd69267f770213ff8c9f864",
+      "bytes": 9150
+    },
+    {
+      "path": "lauroku/assets/nadal-tio-9.webp",
+      "sha": "a44def7e05247adc71a1c108d39f59f71dc23fb2",
+      "bytes": 23558
     },
     {
       "path": "lauroku/assets/nadal25-premi.png",
@@ -182,8 +192,8 @@
     },
     {
       "path": "lauroku/christmas-case.js",
-      "sha": "47ac90daeae07d0b03a2728d4b13dd991911881c",
-      "bytes": 5514
+      "sha": "974c9084af1035e9be019cd5c1408c4d33642514",
+      "bytes": 6637
     },
     {
       "path": "lauroku/christmas-gift.js",
@@ -212,13 +222,13 @@
     },
     {
       "path": "lauroku/flat-art.js",
-      "sha": "6ca338915c02004e01aab5ef76dd2ca053571529",
-      "bytes": 10846
+      "sha": "8c622693f9d974a56eedc413a13c2c96898811c0",
+      "bytes": 14337
     },
     {
       "path": "lauroku/index.html",
-      "sha": "202c9883c10c4506933d580255977087682be680",
-      "bytes": 1380
+      "sha": "0ef8547c9f306dc0bb9129bef77f7061a7f1dc14",
+      "bytes": 1378
     },
     {
       "path": "lauroku/legacy-cases.json",
@@ -320,8 +330,10 @@
     "day": 25,
     "year": 2026,
     "timezone": "Europe/Madrid",
-    "caseId": "nadal_25",
+    "caseId": "nadal_25_9x9",
     "verifiedUnique": true,
-    "opensAt": "2026-12-25T16:00:00+01:00"
+    "opensAt": "2026-12-25T16:00:00+01:00",
+    "grid": "9x9",
+    "suspects": 9
   }
 }

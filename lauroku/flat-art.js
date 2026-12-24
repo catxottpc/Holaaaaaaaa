@@ -12,9 +12,70 @@ export const props=[...legacy,'bed',...Object.keys(sprites16),...Object.keys(spr
 export const standingArea={x:.21,y:.40,width:.58,height:.58};
 export function portrait(id){const i=Math.max(0,faces.indexOf(id));return `<svg xmlns="http://www.w3.org/2000/svg" class="flat-face" viewBox="${i%3+.012} ${Math.floor(i/3)+.012} .976 .976" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><image href="assets/portraits-v10.webp" width="3" height="3" preserveAspectRatio="none"/></svg>`}
 export function prop(kind,{fmp=false}={}){
- if(kind==='nadal-tree')return `<g stroke="#293349" stroke-width="2.6" stroke-linejoin="round"><ellipse cy="34" rx="34" ry="6" fill="#293349" opacity=".14" stroke="none"/><path d="M-7 12H7V34H-7Z" fill="#ae795b"/><path d="M0-37 18-13H10L25 7H16L34 26H-34L-16 7H-25L-10-13H-18Z" fill="#6b9880"/><path d="M-13 3Q0 14 18 12M-22 18Q0 27 24 20" fill="none" stroke="#f0cc81"/><path d="m0-47 3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#f3cf75"/><circle cx="-10" cy="5" r="4" fill="#bc5561"/><circle cx="13" cy="17" r="4" fill="#bc5561"/><circle cx="6" cy="-8" r="3" fill="#f2d89c"/></g>`;
- if(kind==='nadal-tio')return `<g stroke="#293349" stroke-width="2.6" stroke-linejoin="round"><ellipse cy="28" rx="38" ry="7" fill="#293349" opacity=".14" stroke="none"/><path d="M-23 13l-6 15m30-13 6 13" stroke="#775542" stroke-width="6"/><path d="M-31-13h46v31h-46q-10-16 0-31z" fill="#a77255"/><path d="M-33-14h44v26l-18 4-5-4-9 5-15-4z" fill="#bd6978"/><path d="M-31-7H8m-36 11H2" stroke="#f1c79a"/><ellipse cx="17" cy="2" rx="17" ry="18" fill="#dfb684"/><path d="M0-10q4-18 24-19l11 18z" fill="#ae4155"/><path d="M3-12h29" stroke="#293349" stroke-width="5"/><path d="M13 8q5 7 12-1" fill="none"/><circle cx="12" cy="0" r="1.7"/><circle cx="24" cy="0" r="1.7"/></g>`;
- if(kind==='scene21-cabinet')return `<g stroke="#293349" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="0" cy="35" rx="33" ry="6" fill="#293349" opacity=".12" stroke="none"/><path d="M-30-35h59l6 6v60h-65z" fill="#b58d6f"/><path d="M-30-35l6 6h59l-6-6z" fill="#e2b78a"/><rect x="-28" y="-29" width="57" height="59" rx="2" fill="#d3a579"/><path d="M0-27v55M-21-19h15v35h-15zM7-19h15v35H7z" fill="none" stroke="#9f785c" stroke-width="1.6"/><path d="M-21 31v6m43-6v6" stroke-width="4"/><circle cx="-5" cy="0" r="2" fill="#f1d89d"/><circle cx="6" cy="0" r="2" fill="#f1d89d"/></g>`;
+ if(kind==='nadal-tree'||kind==='nadal-tio'){
+  const file=kind==='nadal-tree'?'nadal-arbre-9.webp':'nadal-tio-9.webp';
+  // The tree occupies a tall footprint. Precompensate for the board's vertical scaling.
+  if(kind==='nadal-tree')return '<image href="assets/nadal-arbre-9.webp" x="-67" y="-40" width="134" height="85" preserveAspectRatio="none"/>';
+  return `<image href="assets/${file}" x="-40" y="-39" width="80" height="75" preserveAspectRatio="xMidYMid meet"/>`;
+ }
+ if(kind==='nadal-table')return `<g stroke="#293349" stroke-width="2" stroke-linejoin="round">
+  <ellipse cy="32" rx="43" ry="7" fill="#293349" opacity=".14" stroke="none"/>
+  <path d="M-39 17v15h6V17m66 0v15h6V17" fill="#a27454"/>
+  <rect x="-45" y="-27" width="90" height="51" rx="6" fill="#cb9e71"/>
+  <rect x="-45" y="-29" width="90" height="45" rx="6" fill="#e1b58b"/>
+  <path d="M-8-28H8V24L0 21l-8 3z" fill="#b85b68"/>
+  <path d="M-5-26v45m10-45v45" stroke="#f4d0a6" stroke-width="1"/>
+  <ellipse cx="-25" cy="-7" rx="12" ry="9" fill="#eee7d2"/>
+  <path d="m-31-9 10 5m-9-9 10 5m-7-8 10 5" stroke="#a16b46" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="25" cy="-8" rx="12" ry="9" fill="#ede5d0"/>
+  <path d="m18-11 12-2 2 7-12 2z" fill="#b88459" stroke="#80573e" stroke-width="1.3"/>
+  <path d="m20-9 9-2m-8 5 9-2" stroke="#e9c88d" stroke-width="1.2"/>
+  <path d="M-35-20h7m56 0h7M-35 7h7m56 0h7" stroke="#9e6348" stroke-opacity=".7" stroke-width="1"/>
+  <ellipse cy="-5" rx="5" ry="3" fill="#577c64"/>
+  <circle cy="-7" r="2" fill="#f3ce80" stroke="none"/>
+ </g>`;
+ if(kind==='nadal-gifts')return `<g stroke="#293349" stroke-width="2.3" stroke-linejoin="round">
+  <ellipse cy="28" rx="40" ry="6" fill="#293349" opacity=".14" stroke="none"/>
+  <path d="M-36 6l8-10h35l9 10v23h-52z" fill="#a85061"/><path d="M-36 6h52L7-4h-35z" fill="#c56c75"/>
+  <path d="M-19-4h8l7 10v23h-9V6z" fill="#efd394"/>
+  <path d="M6-4l8-11h23l6 8v29H6z" fill="#659688"/><path d="M6-4h37l-6-11H14z" fill="#89ad98"/>
+  <path d="M19-14h7l4 10v26h-8V-4z" fill="#f0d7a4"/>
+  <path d="M-16-5q-15-13-15-5 0 5 15 5 10-13 12-7 2 6-12 7Zm40-10q-13-11-12-5 0 5 12 5 9-12 12-7 1 5-12 7Z" fill="#f0d7a4"/>
+  <path d="M-31 13h8m-8 6h8m29-5h6m22-13h4m-4 6h4" stroke="#f9e1b9" stroke-opacity=".55" stroke-width="1"/>
+ </g>`;
+ if(kind==='nadal-wreath')return `<g stroke="#293349" stroke-width="2.4" stroke-linejoin="round">
+  <ellipse cy="35" rx="31" ry="5" fill="#293349" opacity=".13" stroke="none"/>
+  <path d="M-24-34H24V29H-24Z" fill="#bd946d"/><path d="M-23-33H24l5 4v56l-5 2v-62z" fill="#9d7051"/>
+  <path d="M-18-26H18V21H-18Z" fill="none" stroke="#a67958" stroke-width="1.2"/>
+  <path d="M-17 29v7m34-7v7" stroke-width="3.5"/>
+  <circle cy="-5" r="15" fill="none" stroke="#55785d" stroke-width="8"/>
+  <path d="m-13-12-4 4m14-14-4 4m14-3 5 4m5 7 3 6m-7 11 4-4m-14 8 4 2m-14-4-4-3" stroke="#89a675" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M0 10q-16-10-12 0 3 6 12 0 12-9 12-2 0 5-12 2l4 8-4-3-4 3z" fill="#b85562"/>
+  <circle cx="-12" cy="-7" r="2" fill="#e6c982" stroke="none"/><circle cx="7" cy="-17" r="2" fill="#e6c982" stroke="none"/>
+ </g>`;
+ if(kind==='nadal-laundry')return `<g stroke="#293349" stroke-width="2.3" stroke-linejoin="round">
+  <ellipse cy="30" rx="34" ry="6" fill="#293349" opacity=".15" stroke="none"/>
+  <path d="M-35-12l7 34q28 17 56 0l7-34z" fill="#bc8d57"/>
+  <path d="M-31 0q31 15 62 0M-29 8q29 14 58 0M-27 16q27 13 54 0" fill="none" stroke="#e1b576"/>
+  <path d="m-19 4 3 22m16-18v22m19-26-3 22" fill="none" stroke="#936641" stroke-width="1.4"/>
+  <ellipse cy="-13" rx="35" ry="14" fill="#d9ae75"/>
+  <ellipse cy="-13" rx="29" ry="10" fill="#987650"/>
+  <path d="m-21-19 27-9 19 10-14 12-29-1z" fill="#ca7683"/>
+  <path d="m-18-15 24-9m-19 14 28-10" stroke="#f1caad" stroke-width="1.6"/>
+  <path d="m4-15 13-2 6 7 5 3-4 5-12-3-3-5-6 2z" fill="#8fafaa"/>
+ </g>`;
+ if(kind==='nadal-counter')return `<g stroke="#293349" stroke-width="2.3" stroke-linejoin="round">
+  <ellipse cy="31" rx="37" ry="6" fill="#293349" opacity=".14" stroke="none"/>
+  <path d="M-34-12h68v39h-68z" fill="#789b91"/><path d="M-36-25h72l5 10-5 9h-72l-5-9z" fill="#d9b48b"/>
+  <path d="M-28 1h25v19h-25zm31 0h25v19H3z" fill="#91ada0"/>
+  <path d="M-16 8h5m21 0h5" stroke="#f3dbac" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="-11" cy="-20" rx="12" ry="6" fill="#b85b66"/>
+  <path d="M-21-22l2 12q8 6 16 0l2-12z" fill="#bd6574"/>
+  <ellipse cx="-11" cy="-22" rx="10" ry="4" fill="#5b3e37"/>
+  <path d="M5-20h10l-1 8H6zM20-20h10l-1 8h-8z" fill="#e6e5cb" stroke-width="1.5"/>
+  <path d="M-15-29q5-6 1-9m6 10q5-6 1-9" fill="none" stroke="#f6eee0" stroke-width="1.5"/>
+ </g>`;
+ if(kind==='scene21-cabinet'||kind==='cabinet-kitchen')return `<g stroke="#293349" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="0" cy="35" rx="33" ry="6" fill="#293349" opacity=".12" stroke="none"/><path d="M-30-35h59l6 6v60h-65z" fill="#b58d6f"/><path d="M-30-35l6 6h59l-6-6z" fill="#e2b78a"/><rect x="-28" y="-29" width="57" height="59" rx="2" fill="#d3a579"/><path d="M0-27v55M-21-19h15v35h-15zM7-19h15v35H7z" fill="none" stroke="#9f785c" stroke-width="1.6"/><path d="M-21 31v6m43-6v6" stroke-width="4"/><circle cx="-5" cy="0" r="2" fill="#f1d89d"/><circle cx="6" cy="0" r="2" fill="#f1d89d"/></g>`;
  if(kind==='scene21-boat')return `<g stroke="#293349" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="0" cy="31" rx="39" ry="6" fill="#293349" opacity=".12" stroke="none"/><path d="M-39-21Q0-37 39-21l-8 39Q0 37-31 18z" fill="#b88461"/><path d="M-34-18Q0-30 34-18L26 12Q0 25-26 12z" fill="#dcb78c"/><path d="M-21-20l-4 35M0-26v48m21-42 4 35" fill="none" stroke="#a37a5b" stroke-width="1.7"/><path d="M-30-5h60m-54 18h48" stroke="#293349" stroke-width="6"/><path d="M-30-7h60m-54 18h48" stroke="#e9c79d" stroke-width="4"/><path d="M-34 25l67-54" stroke="#293349" stroke-width="5"/><path d="M-34 25l67-54" stroke="#d7ac7d" stroke-width="2.5"/></g>`;
  const clip='sprite16-'+sequence++,p=sprites17[kind]||sprites16[kind]||sprites15[kind];let graphic;
  if(p){const k=88/Math.max(p.w,p.h);graphic=`<image href="assets/${p.asset}.webp" x="${(-p.x-p.w/2)*k}" y="${(-p.y-p.h/2)*k}" width="${p.aw*k}" height="${p.ah*k}" preserveAspectRatio="none"/>`}

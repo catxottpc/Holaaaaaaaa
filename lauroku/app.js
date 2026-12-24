@@ -1,4 +1,4 @@
-import {christmasCase} from './christmas-case.js?v=25';
+import {christmasCase} from './christmas-case.js?v=26';
 import {christmasReleased, giftArt, giftCard} from './christmas-gift.js?v=25.1';
 import {deduce as deduceRevised} from './logic22.js?v=22';
 import {attachMapView} from './map-view23.js?v=23';
@@ -10,7 +10,7 @@ import * as E from './engine.js?v=22';
 import * as C from './campaign.js?v=22';
 import * as A from './advent.js?v=20';
 import{resolveCase}from './versions.js?v=22';
-import {portrait,scene,panorama,prop,furnishingPlan,standingArea,lookFor} from './art.js?v=25';
+import {portrait,scene,panorama,prop,furnishingPlan,standingArea,lookFor} from './art.js?v=26';
 const $=(s,root=document)=>root.querySelector(s),$$=(s,root=document)=>[...root.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=$('#app'),dialog=$('#dialog'),sessions=new Map(),portraits=new Map(),scenes=new Map();
@@ -188,7 +188,7 @@ $('#close-dialog').addEventListener('click',closeDialog);dialog.addEventListener
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()}});
 function showIntro(){
  if(current===christmasCase){
-  openDialog(current.title,`<section class="puig-welcome"><img class="christmas-guide" src="assets/catxott-nadal25.webp" width="480" height="480" alt="Retrat il·lustrat d’en Catxott"><div class="puig-bubble"><span class="eyebrow">EN CATXOTT ET POSA AL DIA</span><p>${esc(current.puig_welcome)}</p></div></section><p>${esc(current.objective)}</p><p class="notebook-message">Set convidats, una persona per fila i columna i tres validacions.</p>`,[{label:'Som-hi, obre el plànol',primary:true,run:closeDialog}]);
+  openDialog(current.title,`<section class="puig-welcome"><img class="christmas-guide" src="assets/catxott-nadal25.webp" width="480" height="480" alt="Retrat il·lustrat d’en Catxott"><div class="puig-bubble"><span class="eyebrow">EN CATXOTT ET POSA AL DIA</span><p>${esc(current.puig_welcome)}</p><p><strong>Instruccions:</strong> ${esc(current.christmas_instruction)}</p></div></section><p>${esc(current.objective)}</p><p class="notebook-message">Nou convidats, una persona per fila i columna i tres validacions.</p>`,[{label:'Som-hi, obre el plànol',primary:true,run:closeDialog}]);
   return;
  }
  const resumed=A.started(s);
@@ -295,7 +295,7 @@ document.addEventListener('keydown',event=>{
   event.preventDefault();let [r,c]=cell.dataset.cell.split(',').map(Number);r+=event.key==='ArrowDown'?1:event.key==='ArrowUp'?-1:0;c+=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;r=Math.min(current.grid.rows-1,Math.max(0,r));c=Math.min(current.grid.rows-1,Math.max(0,c));$(`[data-cell="${r},${c}"]`)?.focus();
  }
 });
-function observe(){if(!new URLSearchParams(location.search).has('qa'))return;window.__murdokuQA=Object.freeze({build:'0.25.1-nadal',mapView:mapController?.capture(),marks:structuredClone(s?.marks||{}),floatingWitness,revision:current?.puzzle_revision,view,caseId:current?.id,selected,validations:s?.validations||0,placements:structuredClone(s?.placements||{}),confirmed:structuredClone(s?.confirmed||{}),phase:s?.phase,notes:s?.notes,prize:s?.prize,solutionView,modal:dialog.open,dragging:!!drag?.moved,mobileTab})}
+function observe(){if(!new URLSearchParams(location.search).has('qa'))return;window.__murdokuQA=Object.freeze({build:'0.26.0-nadal',mapView:mapController?.capture(),marks:structuredClone(s?.marks||{}),floatingWitness,revision:current?.puzzle_revision,view,caseId:current?.id,selected,validations:s?.validations||0,placements:structuredClone(s?.placements||{}),confirmed:structuredClone(s?.confirmed||{}),phase:s?.phase,notes:s?.notes,prize:s?.prize,solutionView,modal:dialog.open,dragging:!!drag?.moved,mobileTab})}
 window.addEventListener('resize',()=>{cancelDrag();observe()});
 // Measure the fitted map only after the two existing web fonts are ready.
 await Promise.allSettled([document.fonts.load('16px Body'),document.fonts.load('700 24px Display')]);
