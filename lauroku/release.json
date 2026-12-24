@@ -1,5 +1,5 @@
 {
-  "version": "0.25.0-nadal",
+  "version": "0.25.1-nadal",
   "calendar": {
     "year": 2026,
     "days": 24,
@@ -52,8 +52,8 @@
     },
     {
       "path": "lauroku/app.js",
-      "sha": "da23999714f30c5c044fa883a549e2fdce8fc2c4",
-      "bytes": 62432
+      "sha": "ddd17aa614d9919106703558ec057ca5193ae478",
+      "bytes": 62605
     },
     {
       "path": "lauroku/art.js",
@@ -187,8 +187,8 @@
     },
     {
       "path": "lauroku/christmas-gift.js",
-      "sha": "827a2ec2623f55f4dae8bfee4e5df3e0141d70ae",
-      "bytes": 913
+      "sha": "4aa26dc06c2a417171068fb32e4a6739de112955",
+      "bytes": 1041
     },
     {
       "path": "lauroku/christmas25.css",
@@ -217,8 +217,8 @@
     },
     {
       "path": "lauroku/index.html",
-      "sha": "f042e13f47c4e1c4280c9d207e7b8d6ef0ff7305",
-      "bytes": 1378
+      "sha": "202c9883c10c4506933d580255977087682be680",
+      "bytes": 1380
     },
     {
       "path": "lauroku/legacy-cases.json",
@@ -321,6 +321,7 @@
     "year": 2026,
     "timezone": "Europe/Madrid",
     "caseId": "nadal_25",
-    "verifiedUnique": true
+    "verifiedUnique": true,
+    "opensAt": "2026-12-25T16:00:00+01:00"
   }
 }

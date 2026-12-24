@@ -1,5 +1,5 @@
 import {christmasCase} from './christmas-case.js?v=25';
-import {christmasReleased, giftArt, giftCard} from './christmas-gift.js?v=25';
+import {christmasReleased, giftArt, giftCard} from './christmas-gift.js?v=25.1';
 import {deduce as deduceRevised} from './logic22.js?v=22';
 import {attachMapView} from './map-view23.js?v=23';
 import {personState,personalMarkKey,crossKeysAt,annotationKeysAt,mapMark} from './play-ui23.js?v=23';
@@ -62,7 +62,7 @@ function renderCatalogue(){witnessPress.cancel();hideWitnessPeek();mapController
 }
 function christmasProgress(){
  const session=calendarSession(christmasCase);
- return {released:christmasReleased(A.dateKey()),opened:!!session,solved:session?.phase==='complete'};
+ return {released:christmasReleased(),opened:!!session,solved:session?.phase==='complete'};
 }
 function showChristmasGift(){
  const progress=christmasProgress();
@@ -113,7 +113,7 @@ function showChristmasPrize(){
 }
 function chooseCase(id, openedGift=false){
  const isChristmas=id===christmasCase.id;
- if(isChristmas&&(!openedGift||!christmasReleased(A.dateKey())))return;
+ if(isChristmas&&(!openedGift||!christmasReleased()))return;
  const d=isChristmas?christmasCase:cases.find(x=>x.id===id);if(!d)return;if(!isChristmas&&!available(d)){notify('Aquest sobre s’obrirà el '+A.dateLabel(d.chapter)+'. Els dies anteriors continuen disponibles.');return}current=d;s=loadSession(d);selected=d.characters.find(p=>!d.givens?.[p.id])?.id||d.characters[0].id;view='game';floatingWitness=null;inspectMode=false;inspectCell=null;referenceKinds=[];referenceZones=[];notesMode=false;solutionView=false;zoom=false;mobileTab='map';dossierTab='people';renderGame();
  if(isChristmas){save();if(s.phase==='complete'){showChristmasPrize();return;}}
  showIntro();
@@ -295,10 +295,23 @@ document.addEventListener('keydown',event=>{
   event.preventDefault();let [r,c]=cell.dataset.cell.split(',').map(Number);r+=event.key==='ArrowDown'?1:event.key==='ArrowUp'?-1:0;c+=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;r=Math.min(current.grid.rows-1,Math.max(0,r));c=Math.min(current.grid.rows-1,Math.max(0,c));$(`[data-cell="${r},${c}"]`)?.focus();
  }
 });
-function observe(){if(!new URLSearchParams(location.search).has('qa'))return;window.__murdokuQA=Object.freeze({build:'0.25.0-nadal',mapView:mapController?.capture(),marks:structuredClone(s?.marks||{}),floatingWitness,revision:current?.puzzle_revision,view,caseId:current?.id,selected,validations:s?.validations||0,placements:structuredClone(s?.placements||{}),confirmed:structuredClone(s?.confirmed||{}),phase:s?.phase,notes:s?.notes,prize:s?.prize,solutionView,modal:dialog.open,dragging:!!drag?.moved,mobileTab})}
+function observe(){if(!new URLSearchParams(location.search).has('qa'))return;window.__murdokuQA=Object.freeze({build:'0.25.1-nadal',mapView:mapController?.capture(),marks:structuredClone(s?.marks||{}),floatingWitness,revision:current?.puzzle_revision,view,caseId:current?.id,selected,validations:s?.validations||0,placements:structuredClone(s?.placements||{}),confirmed:structuredClone(s?.confirmed||{}),phase:s?.phase,notes:s?.notes,prize:s?.prize,solutionView,modal:dialog.open,dragging:!!drag?.moved,mobileTab})}
 window.addEventListener('resize',()=>{cancelDrag();observe()});
 // Measure the fitted map only after the two existing web fonts are ready.
 await Promise.allSettled([document.fonts.load('16px Body'),document.fonts.load('700 24px Display')]);
 renderCatalogue();
 
-let calendarDate=A.dateKey();function refreshCalendarDate(){const key=A.dateKey();if(key!==calendarDate){calendarDate=key;if(view==='catalogue')renderCatalogue()}}setInterval(refreshCalendarDate,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCalendarDate()});
+function calendarAvailabilityKey() {
+ return A.dateKey() + ':' + christmasReleased();
+}
+let calendarKey = calendarAvailabilityKey();
+function refreshCalendarAvailability() {
+ const key = calendarAvailabilityKey();
+ if (key === calendarKey) return;
+ calendarKey = key;
+ if (view === 'catalogue') renderCatalogue();
+}
+setInterval(refreshCalendarAvailability, 30000);
+document.addEventListener('visibilitychange', () => {
+ if (!document.hidden) refreshCalendarAvailability();
+});
